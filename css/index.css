@@ -1,0 +1,499 @@
+/* Couleurs et typographie communes */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f6f0e7;
+    color: #062e2b;
+    font-family: Baskerville, Georgia, serif;
+    font-size: 19px;
+    line-height: 1.5;
+}
+
+a, button, summary {
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+}
+
+h1, h2, h3 {
+    margin: 0;
+    font-weight: normal;
+    line-height: 1;
+}
+
+h1, h2 {
+    font-size: clamp(44px, 5vw, 110px);
+    letter-spacing: -0.045em;
+}
+
+h3 {
+    font-size: clamp(23px, 2vw, 40px);
+    margin: 12px 0;
+}
+
+em {
+    display: block;
+    font-family: "Snell Roundhand", "Segoe Script", cursive;
+    font-size: clamp(46px, 5.4vw, 110px);
+    line-height: 1.1;
+    color: #21705c;
+}
+
+p {
+    max-width: 39ch;
+}
+
+small, .lien, .bouton {
+    font: 12px Arial, sans-serif;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+small {
+    display: block;
+}
+
+.lien {
+    display: inline-block;
+    padding: 9px 0;
+    border-bottom: 1px solid;
+}
+
+.bouton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 24px;
+    background: transparent;
+    border: 1px solid;
+    border-radius: 40px;
+    transition: 0.3s;
+}
+
+.bouton:hover {
+    background: white;
+    color: #062e2b;
+}
+
+/* En-tête */
+header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    color: white;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 2% 4%;
+}
+
+.logo {
+    display: block;
+    width: 17%;
+    min-width: 175px;
+    max-width: 276px;
+    margin-right: auto;
+}
+
+/* Le lien #menu ouvre le panneau. Le lien # le ferme. */
+.menu {
+    display: none;
+}
+
+.menu:target {
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+}
+
+.ombre {
+    width: 50%;
+    background: rgba(3,17,16,0.58);
+}
+
+.menu nav {
+    width: 50%;
+    background: #062e2b;
+    color: white;
+    padding: 32px 6%;
+    overflow: auto;
+    animation: glissement 0.32s;
+}
+
+.fermer {
+    display: block;
+    text-align: right;
+    font: 14px Arial;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.liens {
+    margin-top: 8vh;
+}
+
+.liens a {
+    display: block;
+    width: fit-content;
+    font-size: clamp(26px,3vw,50px);
+    padding: 8px 0;
+    text-transform: uppercase;
+    border-bottom: 1px solid #99e8cc55;
+}
+
+.liens a:hover, footer a:hover {
+    color: #99e8cc;
+}
+
+@keyframes glissement {
+    from {
+        transform: translateX(100%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+
+}
+
+/* Photo de fond et titre */
+.accueil {
+    height: 100vh;
+    min-height: 520px;
+    position: relative;
+    color: white;
+    background-image:
+        linear-gradient(90deg, #0909048c, transparent 65%),
+        linear-gradient(#0007, transparent 24%, transparent 70%, #0005),
+        url("../images/accueil.jpg");
+    background-position: center;
+    background-size: cover;
+}
+
+.accueil div {
+    position: absolute;
+    bottom: 7%;
+    left: 4%;
+}
+
+.accueil h1 {
+    text-transform: uppercase;
+    font-size: 6.2vw;
+    line-height: 0.95;
+}
+
+.accueil em {
+    color: #99e8cc;
+}
+
+.accueil p {
+    display: none;
+}
+
+.accueil .lien {
+    margin-top: 4vh;
+}
+
+/* Texte à gauche, photo à droite */
+.presentation {
+    display: flex;
+    align-items: center;
+    padding: 4% 5% 6%;
+}
+
+.presentation > div {
+    padding-right: 5%;
+}
+
+.presentation > img {
+    height: clamp(420px,39vw,760px);
+}
+
+/* Les cinq cartes */
+.galerie {
+    padding: 4% 4% 8%;
+}
+
+.galerie h2 {
+    text-align: center;
+    margin-bottom: 4%;
+}
+
+.cartes {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.cartes a {
+    width: 18.8%;
+}
+
+.cartes a div {
+    height: 23vw;
+    overflow: hidden;
+    margin-bottom: 18px;
+}
+
+.cartes img {
+    height: 100%;
+    transition: transform 0.6s;
+}
+
+.cartes a:hover img {
+    transform: scale(1.05);
+}
+
+.cartes h3 {
+    font-size: clamp(20px,1.7vw,34px);
+}
+
+/* La table et la privatisation */
+.bannieres {
+    display: flex;
+}
+
+.bannieres a {
+    width: 50%;
+    height: 32vw;
+    position: relative;
+    overflow: hidden;
+    background: black;
+}
+
+.bannieres img {
+    height: 100%;
+    opacity: 0.75;
+    transition: transform 0.6s;
+}
+
+.bannieres a:hover img {
+    transform: scale(1.05);
+}
+
+.bannieres h2 {
+    position: absolute;
+    bottom: 12%;
+    left: 8%;
+    color: white;
+    font-size: 4vw;
+}
+
+/* Pied de page */
+footer {
+    padding: 3% 5% 5%;
+    color: white;
+    background: #002733 url("../images/porte.png") no-repeat 93% 4vw;
+    background-size: 34% auto;
+}
+
+footer .logo {
+    margin-bottom: 3vw;
+}
+
+footer h2 {
+    text-transform: uppercase;
+}
+
+footer em {
+    text-transform: none;
+    color: #99e8cc;
+}
+
+footer a {
+    display: block;
+}
+
+.colonnes {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 5vw;
+    padding-top: 25px;
+    border-top: 1px solid #ffffff66;
+}
+
+.colonnes h3 {
+    font-style: italic;
+}
+
+/* Téléphone et petite tablette */
+@media (max-width: 800px) {
+    body {
+        font-size: 17px;
+    }
+
+    header {
+        padding: 18px 4%;
+        gap: 6px;
+    }
+
+    .logo {
+        width: 34%;
+        min-width: 0;
+    }
+
+    .bouton {
+        font: 15px Georgia;
+        letter-spacing: 0;
+        text-transform: none;
+        padding: 0 12px;
+        min-height: 44px;
+    }
+
+    .menu nav {
+        width: 100%;
+    }
+
+    .ombre {
+        display: none;
+    }
+
+    .colonnes {
+        flex-direction: column;
+    }
+
+    footer {
+        padding: 8% 6%;
+        background-size: 40%;
+        background-position: 95% 7vw;
+    }
+
+    footer h2 {
+        font-size: 6vw;
+    }
+
+    footer em {
+        font-size: 10vw;
+    }
+
+    .accueil {
+        height: 100svh;
+        min-height: 590px;
+        background-image:
+            linear-gradient(#0007, transparent 20%, transparent 53%, #000b),
+            url("../images/accueil-mobile.jpg");
+    }
+
+    .accueil div {
+        left: 6%;
+        bottom: 4%;
+        width: 90%;
+    }
+
+    .accueil h1 {
+        font-size: 11vw;
+        text-transform: none;
+    }
+
+    .accueil br {
+        display: none;
+    }
+
+    .accueil p {
+        display: block;
+        max-width: 280px;
+    }
+
+    .accueil .lien {
+        border: 1px solid;
+        border-radius: 30px;
+        padding: 13px 20px;
+        margin: 0;
+        text-transform: none;
+        font: 17px Georgia;
+        letter-spacing: 0;
+    }
+
+    .bannieres {
+        flex-direction: column;
+    }
+
+    .bannieres a {
+        width: 100%;
+        height: 65vw;
+    }
+
+    .bannieres h2 {
+        font-size: 8vw;
+    }
+
+    .presentation {
+        flex-direction: column;
+        padding: 40px 6%;
+        gap: 24px;
+    }
+
+    .presentation > div, .presentation > img {
+        width: 100%;
+        height: auto;
+        padding: 0;
+    }
+
+    .presentation em {
+        font-size: 36px;
+    }
+
+    .galerie {
+        padding: 30px 6%;
+    }
+
+    .galerie h2 {
+        font-size: 39px;
+        text-align: left;
+        margin-bottom: 28px;
+    }
+
+    .cartes a {
+        width: 48%;
+        padding-bottom: 16px;
+        margin-bottom: 20px;
+        border-bottom: 1px solid #062e2b44;
+    }
+
+    .cartes a div {
+        height: 48vw;
+    }
+
+    .cartes a:last-child {
+        width: 100%;
+    }
+
+    .cartes h3 {
+        font-size: 21px;
+    }
+
+    .cartes i {
+        display: none;
+    }
+
+    .cartes small {
+        font-size: 10px;
+    }
+}
+
+/* Boutons blancs sur la photo d’accueil */
+header .bouton {
+    color: white;
+    border-color: white;
+}
+
+header .bouton:hover {
+    color: #062e2b;
+}

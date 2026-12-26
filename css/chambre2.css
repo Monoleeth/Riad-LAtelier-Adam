@@ -1,0 +1,358 @@
+/* Couleurs et typographie communes */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f6f0e7;
+    color: #062e2b;
+    font-family: Baskerville, Georgia, serif;
+    font-size: 19px;
+    line-height: 1.5;
+}
+
+a, button, summary {
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+}
+
+h1, h2, h3 {
+    margin: 0;
+    font-weight: normal;
+    line-height: 1;
+}
+
+h1, h2 {
+    font-size: clamp(44px, 5vw, 110px);
+    letter-spacing: -0.045em;
+}
+
+h3 {
+    font-size: clamp(23px, 2vw, 40px);
+    margin: 12px 0;
+}
+
+em {
+    display: block;
+    font-family: "Snell Roundhand", "Segoe Script", cursive;
+    font-size: clamp(46px, 5.4vw, 110px);
+    line-height: 1.1;
+    color: #21705c;
+}
+
+p {
+    max-width: 39ch;
+}
+
+small, .lien, .bouton {
+    font: 12px Arial, sans-serif;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+small {
+    display: block;
+}
+
+.lien {
+    display: inline-block;
+    padding: 9px 0;
+    border-bottom: 1px solid;
+}
+
+.bouton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 24px;
+    background: transparent;
+    border: 1px solid;
+    border-radius: 40px;
+    transition: 0.3s;
+}
+
+.bouton:hover {
+    background: #062e2b;
+    color: white;
+}
+
+/* En-tête */
+header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 2% 4%;
+}
+
+.logo {
+    display: block;
+    width: 17%;
+    min-width: 175px;
+    max-width: 276px;
+    margin-right: auto;
+}
+
+header .logo img {
+    filter: brightness(0.18);
+}
+
+/* Le lien #menu ouvre le panneau. Le lien # le ferme. */
+.menu {
+    display: none;
+}
+
+.menu:target {
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+}
+
+.ombre {
+    width: 50%;
+    background: rgba(3,17,16,0.58);
+}
+
+.menu nav {
+    width: 50%;
+    background: #062e2b;
+    color: white;
+    padding: 32px 6%;
+    overflow: auto;
+    animation: glissement 0.32s;
+}
+
+.fermer {
+    display: block;
+    text-align: right;
+    font: 14px Arial;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.liens {
+    margin-top: 8vh;
+}
+
+.liens a {
+    display: block;
+    width: fit-content;
+    font-size: clamp(26px,3vw,50px);
+    padding: 8px 0;
+    text-transform: uppercase;
+    border-bottom: 1px solid #99e8cc55;
+}
+
+.liens a:hover, footer a:hover {
+    color: #99e8cc;
+}
+
+@keyframes glissement {
+    from {
+        transform: translateX(100%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+
+}
+
+/* La description et la photo se partagent la première ligne. */
+.chambre {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 4% 5% 6%;
+}
+
+.description {
+    padding-right: 5%;
+}
+
+.photo-principale {
+    height: 35vw;
+    border-radius: 12vw 0 0;
+}
+
+.chambre small {
+    margin: 40px 0 18px;
+}
+
+.chambre h1 {
+    margin-bottom: 18px;
+}
+
+/* La petite photo passe à la ligne, sous la grande. */
+aside {
+    width: 58%;
+    margin-left: auto;
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+aside img {
+    width: 40%;
+    height: 9vw;
+}
+
+/* Équipements de la chambre */
+.services {
+    background-color: #5e4226;
+    padding: 5%;
+    color: white;
+}
+
+/* Pied de page */
+footer {
+    padding: 3% 5% 5%;
+    color: white;
+    background: #002733 url("../images/porte.png") no-repeat 93% 4vw;
+    background-size: 34% auto;
+}
+
+footer .logo {
+    margin-bottom: 3vw;
+}
+
+footer h2 {
+    text-transform: uppercase;
+}
+
+footer em {
+    text-transform: none;
+    color: #99e8cc;
+}
+
+footer a {
+    display: block;
+}
+
+.colonnes {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 5vw;
+    padding-top: 25px;
+    border-top: 1px solid #ffffff66;
+}
+
+.colonnes h3 {
+    font-style: italic;
+}
+
+/* Téléphone et petite tablette */
+@media (max-width: 800px) {
+    body {
+        font-size: 17px;
+    }
+
+    header {
+        padding: 18px 4%;
+        gap: 6px;
+    }
+
+    .logo {
+        width: 34%;
+        min-width: 0;
+    }
+
+    .bouton {
+        font: 15px Georgia;
+        letter-spacing: 0;
+        text-transform: none;
+        padding: 0 12px;
+        min-height: 44px;
+    }
+
+    .menu nav {
+        width: 100%;
+    }
+
+    .ombre {
+        display: none;
+    }
+
+    .colonnes {
+        flex-direction: column;
+    }
+
+    footer {
+        padding: 8% 6%;
+        background-size: 40%;
+        background-position: 95% 7vw;
+    }
+
+    footer h2 {
+        font-size: 6vw;
+    }
+
+    footer em {
+        font-size: 10vw;
+    }
+
+    .chambre {
+        flex-wrap: nowrap;
+        flex-direction: column;
+        padding: 0 0 30px;
+    }
+
+    /* La grande photo passe avant la description. */
+    .photo-principale {
+        width: 100%;
+        order: -1;
+        height: 78vw;
+        border-radius: 0;
+    }
+
+    .description {
+        width: 90%;
+        background: #f6f0e7;
+        margin-top: -32px; /* Le titre chevauche la photo. */
+        padding: 16px;
+        position: relative;
+    }
+
+    .chambre small {
+        margin: 15px 0;
+    }
+
+    .chambre h1 {
+        font-size: 42px;
+    }
+
+    .chambre .bouton {
+        background: #062e2b;
+        color: white;
+    }
+
+    aside {
+        width: 88%;
+        display: block;
+        margin: 10px 6%;
+    }
+
+    aside img {
+        width: 100%;
+        height: 40vw;
+        margin-bottom: 8px;
+    }
+
+    .services h2 {
+        font-size: 32px;
+    }
+}
